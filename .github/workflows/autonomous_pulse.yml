@@ -1,0 +1,27 @@
+﻿name: Sky Enterprise Autonomous Daemon
+
+on:
+  schedule:
+    - cron: '0 12 * * *' # Ejecución automática diaria a mediodía
+  workflow_dispatch:      # Permite ejecución manual desde la pestaña Actions
+
+jobs:
+  maintain-skyscraper:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure Git Identity
+        run: |
+          git config --global user.name "TokyoApps Enterprise Bot"
+          git config --global user.email "daemon@tokyoapps.enterprise"
+
+      - name: Execute Atomic Pulse
+        run: |
+          date -u > skyscraper_pulse.log
+          git add skyscraper_pulse.log
+          git commit -m "chore(daemon): automated Sky skyscraper telemetry pulse update" || exit 0
+          git push
