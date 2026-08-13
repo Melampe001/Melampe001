@@ -2,8 +2,8 @@
 
 on:
   schedule:
-    - cron: '0 12 * * *' # Ejecución automática diaria a mediodía
-  workflow_dispatch:      # Permite ejecución manual desde la pestaña Actions
+    - cron: '0 12 * * *'
+  workflow_dispatch:
 
 jobs:
   maintain-skyscraper:
